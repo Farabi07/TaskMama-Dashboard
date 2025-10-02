@@ -4,9 +4,11 @@ import "./index.css";
 import { RouterProvider } from "react-router-dom";
 import { router } from "./router";
 import { ThemeProvider } from "./context/ThemeContext";
+import  { Toaster } from 'react-hot-toast';
 
 createRoot(document.getElementById("root")).render(
   <ThemeProvider>
     <RouterProvider router={router} />
+    <Toaster />
   </ThemeProvider>
 );
