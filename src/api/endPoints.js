@@ -15,4 +15,5 @@ export const ENDPOINTS = {
     FETCH_CARD_DATA: "report/api/v1/product-cost-summary/",
     PROFILE_CHANGE: "/user/api/v1/user/uploadimage/3/",
     GOOGLE_LOGIN: "dj-rest-auth/google/",
+    SUBSCRIPTIONS:"/subscription/all-users-subscription-status/",
 };

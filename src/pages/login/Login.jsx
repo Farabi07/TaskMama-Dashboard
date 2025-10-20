@@ -7,6 +7,8 @@ import { useNavigate } from "react-router-dom";
 import baseApi from "../../api/baseApi";
 import { ENDPOINTS } from "../../api/endPoints";
 import toast from "react-hot-toast";
+import { useGoogleLogin } from "@react-oauth/google";
+
 
 const Login = () => {
   const navigate = useNavigate();
@@ -33,7 +35,7 @@ const Login = () => {
 
 
       localStorage.setItem("full_name", response.data.full_name);
-      localStorage.setItem("image",ENDPOINTS.BASEURL + response?.data?.image);
+      localStorage.setItem("image", ENDPOINTS.BASEURL + response?.data?.image);
       localStorage.setItem("email", response.data.email);
 
       toast.success("Login successfully!");
@@ -48,6 +50,32 @@ const Login = () => {
     }
   };
 
+
+
+  const handleGoogleLogin = useGoogleLogin({
+    onSuccess: async (tokenResponse) => {
+      try {
+        const accessToken = tokenResponse.access_token;
+
+        console.log(accessToken,"accessToken")
+
+        const response = await baseApi.post(ENDPOINTS.GOOGLE_LOGIN, {
+          access_token: accessToken,
+        });
+
+        console.log("Backend login success:", response.data);
+
+        // Optionally save token or user data
+        // localStorage.setItem("token", response.data.key);
+      } catch (error) {
+        console.error("Google login failed:", error.response?.data || error.message);
+      }
+    },
+    onError: (error) => {
+      console.error("Google OAuth Error", error);
+    },
+    redirect_uri: window.location.origin,
+  });
 
 
   return (
@@ -122,7 +150,9 @@ const Login = () => {
 
           <p className="text-center text-sm text-gray-500 mb-4">or</p>
 
-          <button className="relative border flex items-center justify-center gap-3  py-3 rounded-[10px] font-semibold bg-[#353535]">
+          <button
+            onClick={handleGoogleLogin}
+            className="relative border flex items-center justify-center gap-3  py-3 rounded-[10px] font-semibold bg-[#353535]">
             <img src={webIcons.googleIco} alt="google ico" className="w-6" />
             <p className="text-white text-lg">Log in with Google account</p>
           </button>
